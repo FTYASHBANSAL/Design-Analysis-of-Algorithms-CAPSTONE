@@ -27,7 +27,7 @@ A courier operator receives parcels with different priorities, deadlines, weight
 | 2. Box filling | 0/1 Knapsack DP | Maximize parcel value within capacity |
 | 3. Route planning | Dijkstra | Shortest paths from the hub |
 | 3. Tour planning | Nearest-neighbour TSP heuristic | Approximate a delivery visit order |
-| 4. Performance testing | time.perf_counter | Compare insertion sort and built-in sorting |
+| 4. Performance testing | time.perf_counter | Measure insertion sort, Knapsack, Dijkstra and TSP approximation |
 | 5. Final demonstration | CLI output and unit tests | Reproducible evidence of operation |
 
 ## Project structure
@@ -67,7 +67,7 @@ Let n be the number of parcels, W the integer vehicle capacity, V the number of 
 - 0/1 Knapsack: O(nW) time and O(nW) decision storage, plus O(W) value storage.
 - Dijkstra with a binary heap: O((V+E) log V).
 - Nearest-neighbour tour: O(V²) in this implementation.
-- Runtime results are measured on the machine running the program and are not fixed in advance.
+- Runtime results for sorting, Knapsack, Dijkstra and the TSP heuristic are measured on the machine running the program and are not fixed in advance.
 
 ## Assumptions and limitations
 
