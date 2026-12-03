@@ -92,9 +92,15 @@ def benchmark(sizes=(100,500,1000),seed=7):
     rng=random.Random(seed); results=[]
     for n in sizes:
         values=[rng.randrange(1000000) for _ in range(n)]
-        t=time.perf_counter(); insertion_sort_numbers(values); slow=time.perf_counter()-t
-        t=time.perf_counter(); sorted(values); fast=time.perf_counter()-t
-        results.append((n,slow,fast))
+        parcels=[Parcel(str(i),"Stop"+str(i),rng.randrange(1,6),rng.randrange(1,10),rng.randrange(1,11),rng.randrange(10,200)) for i in range(n)]
+        t=time.perf_counter(); insertion_sort_numbers(values); sort_time=time.perf_counter()-t
+        t=time.perf_counter(); knapsack(parcels,100); pack_time=time.perf_counter()-t
+        graph_size=min(n,100)
+        edges=[("N"+str(i),"N"+str((i+1)%graph_size),rng.randrange(1,20)) for i in range(graph_size)]
+        graph=build_graph(edges)
+        t=time.perf_counter(); dijkstra(graph,"N0"); path_time=time.perf_counter()-t
+        t=time.perf_counter(); nearest_neighbour_tour(graph,"N0"); tour_time=time.perf_counter()-t
+        results.append((n,sort_time,pack_time,path_time,tour_time))
     return results
 
 EDGES=[("Hub","North",4),("Hub","East",6),("Hub","South",7),("North","East",2),("North","West",5),("East","South",3),("East","West",4),("South","West",2),("South","Central",5),("West","Central",3),("Central","Airport",4),("South","Airport",8)]
@@ -116,8 +122,8 @@ def run(data,capacity):
     print("\n4. NEAREST-NEIGHBOUR DELIVERY TOUR")
     print(" -> ".join(route)); print("Tour distance:",length,"km")
     print("\n5. RUNTIME COMPARISON")
-    print(f"{'n':>8} {'Insertion sort (s)':>22} {'Built-in sort (s)':>20}")
-    for n,a,b in benchmark(): print(f"{n:>8} {a:>22.6f} {b:>20.6f}")
+    print(f"{'n':>6} {'Sort (s)':>12} {'Knapsack (s)':>14} {'Dijkstra (s)':>14} {'TSP approx (s)':>16}")
+    for n,a,b,c,d in benchmark(): print(f"{n:>6} {a:>12.6f} {b:>14.6f} {c:>14.6f} {d:>16.6f}")
     print("\nExecution completed.")
 
 def main():
