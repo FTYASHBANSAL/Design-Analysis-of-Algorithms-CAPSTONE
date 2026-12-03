@@ -95,7 +95,7 @@ def benchmark(sizes=(100,500,1000),seed=7):
         parcels=[Parcel(str(i),"Stop"+str(i),rng.randrange(1,6),rng.randrange(1,10),rng.randrange(1,11),rng.randrange(10,200)) for i in range(n)]
         t=time.perf_counter(); insertion_sort_numbers(values); sort_time=time.perf_counter()-t
         t=time.perf_counter(); knapsack(parcels,100); pack_time=time.perf_counter()-t
-        graph_size=min(n,100)
+        graph_size=n
         edges=[("N"+str(i),"N"+str((i+1)%graph_size),rng.randrange(1,20)) for i in range(graph_size)]
         graph=build_graph(edges)
         t=time.perf_counter(); dijkstra(graph,"N0"); path_time=time.perf_counter()-t
