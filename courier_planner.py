@@ -103,7 +103,7 @@ def benchmark(sizes=(100,500,1000),seed=7):
         results.append((n,sort_time,pack_time,path_time,tour_time))
     return results
 
-EDGES=[("Hub","North",4),("Hub","East",6),("Hub","South",7),("North","East",2),("North","West",5),("East","South",3),("East","West",4),("South","West",2),("South","Central",5),("West","Central",3),("Central","Airport",4),("South","Airport",8)]
+EDGES=[("Hub","North",4),("Hub","East",6),("Hub","South",7),("North","East",2),("North","West",5),("East","South",3),("East","West",4),("South","West",2),("South","Central",5),("West","Central",3),("Central","Airport",4),("South","Airport",8),("Airport","Hub",12)]
 
 def run(data,capacity):
     parcels=load_parcels(data); graph=build_graph(EDGES)
